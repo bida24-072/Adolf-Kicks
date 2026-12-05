@@ -39,6 +39,12 @@
   </nav>
 
   <section class="hero">
+    <div class="hero-slideshow">
+      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1549298916-b41d501d3772?w=1600&q=80');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=1600&q=80');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.pexels.com/photos/12739974/pexels-photo-12739974.jpeg?w=1600');"></div>
+    </div>
+    
     <div class="hero-content">
       <div class="hero-kicker">Selebi Phikwe · Phase 1</div>
       <h1>Step Into Style.<br />Walk With Confidence.</h1>
@@ -56,12 +62,30 @@
       <p class="section-subtitle">Find the right pair for every foot</p>
     </div>
     <div class="categories-grid">
-      <a href="shop.html?filter=kids" class="category-card"><h3>Kids</h3><p>Play-ready</p></a>
-      <a href="shop.html?filter=adults" class="category-card"><h3>Adults</h3><p>Everyday comfort</p></a>
-      <a href="shop.html?filter=boys" class="category-card"><h3>Boys</h3><p>Bold and sporty</p></a>
-      <a href="shop.html?filter=girls" class="category-card"><h3>Girls</h3><p>Fresh and fun</p></a>
-      <a href="shop.html?type=crocs" class="category-card"><h3>Crocs</h3><p>Waterproof comfort</p></a>
-      <a href="shop.html?type=sports" class="category-card"><h3>Sports</h3><p>Built to perform</p></a>
+      <a href="shop.html?filter=kids" class="category-card">
+        <h3>Kids</h3>
+        <p>Play-ready</p>
+      </a>
+      <a href="shop.html?filter=adults" class="category-card">
+        <h3>Adults</h3>
+        <p>Everyday comfort</p>
+      </a>
+      <a href="shop.html?filter=boys" class="category-card">
+        <h3>Boys</h3>
+        <p>Bold and sporty</p>
+      </a>
+      <a href="shop.html?filter=girls" class="category-card">
+        <h3>Girls</h3>
+        <p>Fresh and fun</p>
+      </a>
+      <a href="shop.html?type=crocs" class="category-card">
+        <h3>Crocs</h3>
+        <p>Waterproof comfort</p>
+      </a>
+      <a href="shop.html?type=sports" class="category-card">
+        <h3>Sports</h3>
+        <p>Built to perform</p>
+      </a>
     </div>
   </section>
 
@@ -104,6 +128,18 @@
   <script src="js/main.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // --- HERO SLIDESHOW LOGIC ---
+      const slides = document.querySelectorAll('.hero-slide');
+      if (slides.length > 0) {
+        let currentSlide = 0;
+        setInterval(() => {
+          slides[currentSlide].classList.remove('active');
+          currentSlide = (currentSlide + 1) % slides.length;
+          slides[currentSlide].classList.add('active');
+        }, 5000); // Changes image every 5 seconds
+      }
+
+      // --- NEW ARRIVALS RENDER ---
       const featured = window.products.slice(0, 4);
       document.getElementById('new-arrivals-grid').innerHTML = featured.map(p => `
         <div class="product-card">
