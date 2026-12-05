@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adolf Kicks — Sneakers, Crocs & Sports Shoes | Selebi Phikwe</title>
-  <meta name="description" content="Shop the freshest sneakers, crocs and sports shoes for kids and adults in Selebi Phikwe. Order via WhatsApp." />
+  <meta name="description" content="Shop sneakers, crocs and sports shoes for kids and adults in Selebi Phikwe. Order via WhatsApp." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,26 +12,36 @@
 </head>
 <body>
 
-  <!-- NAVBAR -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>+267 77429103 · Selebi Phikwe, Phase 1</span>
+      <span>Local delivery across Botswana</span>
+    </div>
+  </div>
+
   <nav class="navbar">
     <div class="nav-container">
       <a href="index.html" class="logo">ADOLF<span>KICKS</span></a>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" class="active">Home</a></li>
         <li><a href="shop.html">Shop</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="cart.html" class="cart-btn">🛒 Cart <span class="cart-count">0</span></a></li>
       </ul>
-      <button class="menu-toggle" aria-label="Menu">☰</button>
+      <div class="nav-right">
+        <div class="cart-wrap">
+          <a href="cart.html" class="cart-btn">Cart <span class="cart-count">0</span></a>
+        </div>
+        <button class="menu-toggle" aria-label="Menu">Menu</button>
+      </div>
     </div>
   </nav>
 
-  <!-- HERO -->
   <section class="hero">
     <div class="hero-content">
-      <h1>Step Into <span>Style.</span><br />Walk With <span>Confidence.</span></h1>
-      <p>Premium sneakers, crocs & sports shoes for the whole family — delivered across Selebi Phikwe.</p>
+      <div class="hero-kicker">Selebi Phikwe · Phase 1</div>
+      <h1>Step Into Style.<br />Walk With Confidence.</h1>
+      <p>Sneakers, crocs and sports shoes for the whole family. Order online, confirm on WhatsApp, delivered locally.</p>
       <div class="btn-group">
         <a href="shop.html" class="btn btn-primary">Shop Now</a>
         <a href="https://wa.me/26777429103" class="btn btn-outline" target="_blank">Chat on WhatsApp</a>
@@ -39,91 +49,52 @@
     </div>
   </section>
 
-  <!-- CATEGORIES -->
   <section class="section">
-    <h2 class="section-title">Shop by Category</h2>
-    <p class="section-subtitle">Find the perfect pair for every foot</p>
+    <div class="section-head">
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-subtitle">Find the right pair for every foot</p>
+    </div>
     <div class="categories-grid">
-      <a href="shop.html?filter=kids" class="category-card">
-        <div class="category-emoji">🧒</div>
-        <h3>Kids</h3><p>Play-ready kicks</p>
-      </a>
-      <a href="shop.html?filter=adults" class="category-card">
-        <div class="category-emoji">🧑</div>
-        <h3>Adults</h3><p>Everyday comfort</p>
-      </a>
-      <a href="shop.html?filter=boys" class="category-card">
-        <div class="category-emoji">👦</div>
-        <h3>Boys</h3><p>Bold & sporty</p>
-      </a>
-      <a href="shop.html?filter=girls" class="category-card">
-        <div class="category-emoji">👧</div>
-        <h3>Girls</h3><p>Fresh & fun</p>
-      </a>
-      <a href="shop.html?type=crocs" class="category-card">
-        <div class="category-emoji">🐊</div>
-        <h3>Crocs</h3><p>Waterproof comfort</p>
-      </a>
-      <a href="shop.html?type=sports" class="category-card">
-        <div class="category-emoji">🏃</div>
-        <h3>Sports</h3><p>Built to perform</p>
-      </a>
+      <a href="shop.html?filter=kids" class="category-card"><h3>Kids</h3><p>Play-ready</p></a>
+      <a href="shop.html?filter=adults" class="category-card"><h3>Adults</h3><p>Everyday comfort</p></a>
+      <a href="shop.html?filter=boys" class="category-card"><h3>Boys</h3><p>Bold & sporty</p></a>
+      <a href="shop.html?filter=girls" class="category-card"><h3>Girls</h3><p>Fresh & fun</p></a>
+      <a href="shop.html?type=crocs" class="category-card"><h3>Crocs</h3><p>Waterproof comfort</p></a>
+      <a href="shop.html?type=sports" class="category-card"><h3>Sports</h3><p>Built to perform</p></a>
     </div>
   </section>
 
-  <!-- FEATURED -->
   <section class="section" style="padding-top:0;">
-    <h2 class="section-title">Featured Kicks</h2>
-    <p class="section-subtitle">Hand-picked favourites this week</p>
-    <div class="products-grid" id="featured-grid"></div>
-    <div style="text-align:center;margin-top:2rem;">
-      <a href="shop.html" class="btn btn-primary">View All Products</a>
+    <div class="section-head">
+      <h2 class="section-title">New Arrivals</h2>
+      <p class="section-subtitle">Fresh stock, just landed</p>
+    </div>
+    <div class="products-grid" id="new-arrivals-grid"></div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="shop.html" class="section-link">View All Products</a>
     </div>
   </section>
 
-  <!-- FEATURES BAR -->
   <section class="features-bar">
     <div class="features-grid">
-      <div><div class="feature-icon">🚚</div><div class="feature-title">Local Delivery</div><div class="feature-desc">Across Selebi Phikwe</div></div>
-      <div><div class="feature-icon">💬</div><div class="feature-title">WhatsApp Ordering</div><div class="feature-desc">Fast & easy checkout</div></div>
-      <div><div class="feature-icon">✅</div><div class="feature-title">Quality Guaranteed</div><div class="feature-desc">Authentic products</div></div>
-      <div><div class="feature-icon">📞</div><div class="feature-title">Friendly Service</div><div class="feature-desc">+267 77429103</div></div>
+      <div class="feature"><div class="feature-title">Local Delivery</div><div class="feature-desc">Across Selebi Phikwe</div></div>
+      <div class="feature"><div class="feature-title">WhatsApp Ordering</div><div class="feature-desc">Fast & easy checkout</div></div>
+      <div class="feature"><div class="feature-title">Quality Guaranteed</div><div class="feature-desc">Authentic products</div></div>
+      <div class="feature"><div class="feature-title">Friendly Service</div><div class="feature-desc">+267 77429103</div></div>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-grid">
-      <div>
-        <h4>ADOLFKICKS</h4>
-        <p>Selebi Phikwe, Phase 1<br />Botswana 🇧🇼</p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <a href="shop.html">Shop</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact</a>
-        <a href="cart.html">Cart</a>
-      </div>
-      <div>
-        <h4>Categories</h4>
-        <a href="shop.html?filter=kids">Kids</a>
-        <a href="shop.html?filter=adults">Adults</a>
-        <a href="shop.html?type=crocs">Crocs</a>
-        <a href="shop.html?type=sports">Sports</a>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <a href="tel:+26777429103">📞 +267 77429103</a>
-        <a href="https://instagram.com/_adolf.xyz" target="_blank">📸 @_adolf.xyz</a>
-        <a href="https://wa.me/26777429103" target="_blank">💬 WhatsApp Us</a>
-      </div>
+      <div><h4>ADOLFKICKS</h4><p>Selebi Phikwe, Phase 1<br />Botswana</p></div>
+      <div><h4>Quick Links</h4><a href="shop.html">Shop</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="cart.html">Cart</a></div>
+      <div><h4>Categories</h4><a href="shop.html?filter=kids">Kids</a><a href="shop.html?filter=adults">Adults</a><a href="shop.html?type=crocs">Crocs</a><a href="shop.html?type=sports">Sports</a></div>
+      <div><h4>Contact</h4><a href="tel:+26777429103">+267 77429103</a><a href="https://instagram.com/_adolf.xyz" target="_blank">@_adolf.xyz</a><a href="https://wa.me/26777429103" target="_blank">WhatsApp Us</a></div>
     </div>
     <div class="footer-bottom">© 2025 Adolf Kicks. All rights reserved.</div>
   </footer>
 
-  <!-- WhatsApp Floating Button -->
-  <a href="https://wa.me/26777429103" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+  <a href="https://wa.me/26777429103" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
 
@@ -131,12 +102,13 @@
   <script src="js/cart.js"></script>
   <script src="js/main.js"></script>
   <script>
-    // Render featured products on home
     document.addEventListener('DOMContentLoaded', () => {
       const featured = window.products.slice(0, 4);
-      document.getElementById('featured-grid').innerHTML = featured.map(p => `
+      document.getElementById('new-arrivals-grid').innerHTML = featured.map(p => `
         <div class="product-card">
-          <a href="product.html?id=${p.id}" class="product-image">${p.emoji}</a>
+          <a href="product.html?id=${p.id}" class="product-image">
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+          </a>
           <div class="product-info">
             <span class="product-category">${p.gender} · ${p.type}</span>
             <h3 class="product-name">${p.name}</h3>
