@@ -10,6 +10,13 @@
 </head>
 <body>
 
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>+267 77429103 · Selebi Phikwe, Phase 1</span>
+      <span>Local delivery across Botswana</span>
+    </div>
+  </div>
+
   <nav class="navbar">
     <div class="nav-container">
       <a href="index.html" class="logo">ADOLF<span>KICKS</span></a>
@@ -18,9 +25,14 @@
         <li><a href="shop.html">Shop</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="cart.html" class="cart-btn">🛒 Cart <span class="cart-count">0</span></a></li>
       </ul>
-      <button class="menu-toggle" aria-label="Menu">☰</button>
+      <div class="nav-right">
+        <div class="cart-wrap">
+          <a href="cart.html" class="cart-btn">Cart <span class="cart-count">0</span></a>
+          <div class="cart-dropdown" id="cart-dropdown"></div>
+        </div>
+        <button class="menu-toggle" aria-label="Menu">Menu</button>
+      </div>
     </div>
   </nav>
 
@@ -28,9 +40,9 @@
 
   <footer class="footer">
     <div class="footer-grid">
-      <div><h4>ADOLFKICKS</h4><p>Selebi Phikwe, Phase 1<br />Botswana 🇧🇼</p></div>
+      <div><h4>ADOLFKICKS</h4><p>Selebi Phikwe, Phase 1<br />Botswana</p></div>
       <div><h4>Quick Links</h4><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cart.html">Cart</a></div>
-      <div><h4>Contact</h4><a href="tel:+26777429103">📞 +267 77429103</a><a href="https://instagram.com/_adolf.xyz" target="_blank">📸 @_adolf.xyz</a></div>
+      <div><h4>Contact</h4><a href="tel:+26777429103">+267 77429103</a><a href="https://instagram.com/_adolf.xyz" target="_blank">@_adolf.xyz</a></div>
     </div>
     <div class="footer-bottom">© 2025 Adolf Kicks. All rights reserved.</div>
   </footer>
@@ -48,9 +60,7 @@
       const container = document.getElementById('product-detail');
 
       if (!product) {
-        container.innerHTML = `<div class="empty-state" style="padding:5rem 1.5rem;">
-          <div class="emoji">👟</div><h3>Product not found</h3>
-          <a href="shop.html">Back to Shop →</a></div>`;
+        container.innerHTML = '<div class="empty-state"><h3>Product not found</h3><a href="shop.html">Back to Shop</a></div>';
         return;
       }
 
@@ -58,7 +68,9 @@
 
       container.innerHTML = `
         <div class="product-detail">
-          <div class="detail-image">${product.emoji}</div>
+          <div class="detail-image">
+            <img src="${product.image}" alt="${product.name}">
+          </div>
           <div class="detail-info">
             <div class="detail-category">${product.gender} · ${product.type}</div>
             <h1>${product.name}</h1>
@@ -66,23 +78,20 @@
             <p class="detail-description">${product.description}</p>
 
             <div class="size-selector">
-              <label>Select Size (UK):</label>
+              <label>Select Size (UK)</label>
               <div class="size-buttons">
-                ${product.sizes.map(s => `
-                  <button class="size-btn ${s === selectedSize ? 'active' : ''}" data-size="${s}">${s}</button>
-                `).join('')}
+                ${product.sizes.map(s => `<button class="size-btn ${s === selectedSize ? 'active' : ''}" data-size="${s}">${s}</button>`).join('')}
               </div>
             </div>
 
             <div class="detail-actions">
               <button class="btn btn-primary" id="add-btn">Add to Cart</button>
-              <a href="https://wa.me/26777429103?text=${encodeURIComponent('Hi Adolf Kicks! I want to ask about: ' + product.name)}" target="_blank" class="btn btn-outline" style="border-color:var(--primary);color:var(--primary);">Ask on WhatsApp</a>
+              <a href="https://wa.me/26777429103?text=${encodeURIComponent('Hi Adolf Kicks, I want to ask about: ' + product.name)}" target="_blank" class="btn btn-outline">Ask on WhatsApp</a>
             </div>
           </div>
         </div>
       `;
 
-      // Size buttons
       container.querySelectorAll('.size-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedSize = parseInt(btn.dataset.size);
@@ -91,7 +100,6 @@
         });
       });
 
-      // Add button
       document.getElementById('add-btn').addEventListener('click', () => {
         addToCart(product.id, selectedSize, 1);
       });
