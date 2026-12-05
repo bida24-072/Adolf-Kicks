@@ -1,5 +1,5 @@
 // Adolf Kicks product data.
-// image: real photo URL (Unsplash / Pexels, free commercial license)
+// image: real photo URL (Unsplash / Pexels, free commercial license).
 // When you photograph your actual stock, replace the URL with "images/products/your-file.jpg"
 
 const products = [
@@ -29,11 +29,4 @@ const products = [
 
   // BOYS
   { id: 17, name: "Boys Red Racer", category: "boys", gender: "boys", type: "sneaker", price: 550, sizes: [3,4,5,6,7], image: "https://images.pexels.com/photos/18188521/pexels-photo-18188521.jpeg?w=600", description: "Red racer sneaker with velcro straps." },
-  { id: 18, name: "Boys Grey Trainer", category: "boys", gender: "boys", type: "sneaker", price: 500, sizes: [3,4,5,6,7], image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=80", description: "Grey everyday trainer for school and weekends." },
-
-  // GIRLS
-  { id: 19, name: "Girls Purple Glitter", category: "girls", gender: "girls", type: "sneaker", price: 560, sizes: [3,4,5,6,7], image: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=600&q=80", description: "Purple glitter sneaker that sparkles with every step." },
-  { id: 20, name: "Girls White Casual", category: "girls", gender: "girls", type: "sneaker", price: 520, sizes: [3,4,5,6,7], image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&q=80", description: "Clean white casual sneaker, easy to style." }
-];
-
-window.products = products;
+  { id: 18, name: "Boys Grey Trainer", category: "boys", gender: "boys", type: "sneaker", price: 500, sizes: [3,4,5,6,7], image: "https://images.unsplash.com/photo-1606107557195
