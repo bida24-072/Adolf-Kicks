@@ -166,14 +166,65 @@ button { cursor: pointer; border: none; font-family: inherit; background: none; 
 
 .menu-toggle { display: none; font-size: 0.8rem; color: var(--primary); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
 
-/* HERO */
+/* ===== HERO SLIDESHOW ===== */
 .hero {
-  background: var(--soft);
-  padding: 5rem 1.5rem;
+  position: relative;
+  padding: 8rem 1.5rem; /* Increased padding for a taller hero */
   text-align: center;
   border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background-color: var(--primary); /* Fallback color */
 }
-.hero-content { max-width: 760px; margin: 0 auto; }
+
+.hero-slideshow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  /* Slow zoom effect */
+  animation: slowZoom 10s linear forwards;
+}
+
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+/* Dark overlay so text is readable */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65); /* Adjust darkness here */
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3; /* Keeps text above the overlay */
+  max-width: 760px;
+  margin: 0 auto;
+  color: #fff; /* Ensure text is white */
+}
+
 .hero-kicker {
   font-size: 0.75rem;
   letter-spacing: 0.25em;
@@ -182,6 +233,7 @@ button { cursor: pointer; border: none; font-family: inherit; background: none; 
   font-weight: 600;
   margin-bottom: 1.25rem;
 }
+
 .hero h1 {
   font-family: var(--font-heading);
   font-size: clamp(2rem, 4.5vw, 3.4rem);
@@ -190,8 +242,24 @@ button { cursor: pointer; border: none; font-family: inherit; background: none; 
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
-.hero p { font-size: clamp(0.95rem, 1.5vw, 1.05rem); color: var(--gray); margin-bottom: 2rem; }
+
+.hero p { 
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem); 
+  color: #e0e0e0; 
+  margin-bottom: 2rem; 
+}
+
 .hero .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* Make the outline button white in the hero */
+.hero .btn-outline { 
+  border-color: #fff; 
+  color: #fff; 
+}
+.hero .btn-outline:hover { 
+  background: #fff; 
+  color: var(--primary); 
+}
 
 .btn {
   display: inline-block;
@@ -205,8 +273,6 @@ button { cursor: pointer; border: none; font-family: inherit; background: none; 
 }
 .btn-primary { background: var(--primary); color: #fff; }
 .btn-primary:hover { background: var(--accent); }
-.btn-outline { background: transparent; border-color: var(--primary); color: var(--primary); }
-.btn-outline:hover { background: var(--primary); color: #fff; }
 
 /* SECTIONS */
 .section {
@@ -235,30 +301,47 @@ button { cursor: pointer; border: none; font-family: inherit; background: none; 
 }
 .section-link:hover { color: var(--accent); border-color: var(--accent); }
 
-/* CATEGORIES */
+/* ===== UPDATED CATEGORIES GRID ===== */
 .categories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
+  /* This forces it to be a grid of up to 3 columns, wrapping to new rows */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem; /* Added proper gap instead of 1px line */
+  margin-top: 1.5rem;
 }
+
 .category-card {
-  background: #fff;
+  background: var(--soft);
   padding: 2.5rem 1.25rem;
   text-align: center;
-  transition: background 0.2s;
+  border: 1px solid var(--line);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
-.category-card:hover { background: var(--soft); }
+
+.category-card:hover { 
+  background: #fff; 
+  box-shadow: var(--shadow);
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
 .category-card h3 {
   font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
-.category-card p { font-size: 0.8rem; color: var(--gray); }
+
+.category-card p { 
+  font-size: 0.85rem; 
+  color: var(--gray); 
+}
 
 /* PRODUCT GRID */
 .products-grid {
@@ -675,7 +758,7 @@ button { cursor: pointer; border: none; font-family: inherit; background: none; 
   .nav-links.open { transform: translateY(0); }
   .nav-right { gap: 0.75rem; }
   .cart-dropdown { width: 300px; right: -10px; }
-  .hero { padding: 3.5rem 1.5rem; }
+  .hero { padding: 5rem 1.5rem; } /* Adjusted mobile padding for slideshow */
   .section { padding: 2.5rem 1rem; }
   .product-detail { grid-template-columns: 1fr; gap: 1.5rem; }
   .cart-container { grid-template-columns: 1fr; }
