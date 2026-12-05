@@ -1,63 +1,52 @@
-// ===== SHOP PAGE LOGIC =====
-let activeCategory = 'all';
-let activeType = 'all';
-
-function renderProducts() {
+// Shop page rendering + filters
+document.addEventListener('DOMContentLoaded', () => {
   const grid = document.getElementById('products-grid');
   if (!grid) return;
 
-  let filtered = window.products;
-  if (activeCategory !== 'all') {
-    filtered = filtered.filter(p => p.category === activeCategory || p.gender === activeCategory);
-  }
-  if (activeType !== 'all') {
-    filtered = filtered.filter(p => p.type === activeType);
-  }
+  function render() {
+    const catBtn = document.querySelector('[data-filter="category"].active');
+    const typeBtn = document.querySelector('[data-filter="type"].active');
+    const activeCat = catBtn ? catBtn.dataset.value : 'all';
+    const activeType = typeBtn ? typeBtn.dataset.value : 'all';
 
-  if (filtered.length === 0) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="emoji">👟</div><h3>No products match your filter</h3><p>Try a different category.</p></div>`;
-    return;
-  }
+    let list = window.products;
+    if (activeCat !== 'all') list = list.filter(p => p.category === activeCat || p.gender === activeCat);
+    if (activeType !== 'all') list = list.filter(p => p.type === activeType);
 
-  grid.innerHTML = filtered.map(p => `
-    <div class="product-card">
-      <a href="product.html?id=${p.id}" class="product-image">${p.emoji}</a>
-      <div class="product-info">
-        <span class="product-category">${p.gender} · ${p.type}</span>
-        <h3 class="product-name">${p.name}</h3>
-        <div class="product-price">${p.price.toFixed(2)}</div>
-        <button class="add-to-cart" onclick="quickAdd(${p.id})">Add to Cart</button>
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>No products match</h3><p>Try a different filter.</p></div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(p => `
+      <div class="product-card">
+        <a href="product.html?id=${p.id}" class="product-image">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+        </a>
+        <div class="product-info">
+          <span class="product-category">${p.gender} · ${p.type}</span>
+          <h3 class="product-name">${p.name}</h3>
+          <div class="product-price">${p.price.toFixed(2)}</div>
+          <button class="add-to-cart" onclick="addToCart(${p.id}, ${p.sizes[0]}, 1)">Add to Cart</button>
+        </div>
       </div>
-    </div>
-  `).join('');
-}
+    `).join('');
+  }
 
-function quickAdd(id) {
-  const product = window.products.find(p => p.id === id);
-  if (!product) return;
-  // Default to first size
-  addToCart(id, product.sizes[0], 1);
-}
-
-function setupFilters() {
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const filterType = btn.dataset.filter;
-      const value = btn.dataset.value;
-      if (filterType === 'category') {
-        activeCategory = value;
-        document.querySelectorAll('[data-filter="category"]').forEach(b => b.classList.remove('active'));
-      } else if (filterType === 'type') {
-        activeType = value;
-        document.querySelectorAll('[data-filter="type"]').forEach(b => b.classList.remove('active'));
-      }
+      const type = btn.dataset.filter;
+      document.querySelectorAll(`[data-filter="${type}"]`).forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      renderProducts();
+      render();
     });
   });
-}
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderProducts();
-  setupFilters();
+  // URL pre-filter
+  const params = new URLSearchParams(location.search);
+  const f = params.get('filter');
+  const t = params.get('type');
+  if (f) document.querySelector(`[data-filter="category"][data-value="${f}"]`)?.click();
+  else if (t) document.querySelector(`[data-filter="type"][data-value="${t}"]`)?.click();
+  else render();
 });
