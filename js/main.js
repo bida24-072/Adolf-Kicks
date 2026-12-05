@@ -1,4 +1,4 @@
-// ===== SHARED NAV / MENU LOGIC =====
+// Shared navigation + cart dropdown toggle
 document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
@@ -9,10 +9,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Highlight active nav
+  // Cart dropdown toggle
+  const cartBtn = document.querySelector('.cart-btn');
+  const dropdown = document.getElementById('cart-dropdown');
+  if (cartBtn && dropdown) {
+    cartBtn.addEventListener('click', (e) => {
+      // If on cart page, let the link work
+      if (window.location.pathname.includes('cart.html')) return;
+      e.preventDefault();
+      dropdown.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.cart-wrap')) dropdown.classList.remove('open');
+    });
+  }
+
+  // Active nav highlight
   const path = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-links a').forEach(a => {
-    const href = a.getAttribute('href');
-    if (href === path) a.classList.add('active');
+    if (a.getAttribute('href') === path) a.classList.add('active');
   });
 });
