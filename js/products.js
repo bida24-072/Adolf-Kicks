@@ -16,9 +16,9 @@ const products = [
   { id: 8, name: "Jordan 1", category: "adults", gender: "unisex", type: "sneaker", price: 750, sizes: [6,7,8,9,10], image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&q=80", description: "High-top silhouette with vintage detailing." },
 
   // ADULT CROCS
-  { id: 9, name: "Bathing Ape Crocs", category: "adults", gender: "unisex", type: "crocs", price: 350, sizes: [6,7,8,9,10,11], image: "https://i.shgcdn.com/d7c67316-68b1-4196-b235-d11f6cfa54ad/-/format/auto/-/quality/normal/", description: "Original Crocs in black. Waterproof and lightweight." },
-  { id: 10, name: "Navy Comfort Crocs", category: "adults", gender: "unisex", type: "crocs", price: 370, sizes: [6,7,8,9,10], image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=600&q=80", description: "Navy Crocs with pivoting heel strap." },
-  { id: 11, name: "Pink Beach Crocs", category: "adults", gender: "girls", type: "crocs", price: 380, sizes: [5,6,7,8,9], image: "https://images.unsplash.com/photo-1603487742131-4160ec999306?w=600&q=80", description: "Bright pink Crocs for beach and leisure." },
+  { id: 9, name: "Bathing Adult Ape Crocs", category: "adults", gender: "unisex", type: "crocs", price: 400, sizes: [6,7,8,9,10,11], image: "https://i.shgcdn.com/d7c67316-68b1-4196-b235-d11f6cfa54ad/-/format/auto/-/quality/normal/", description: "Original Crocs in black. Waterproof and lightweight." },
+  { id: 10, name: "Navy Comfort Crocs", category: "adults", gender: "unisex", type: "crocs", price: 350, sizes: [6,7,8,9,10], image: "https://images-na.ssl-images-amazon.com/images/S/mediaservice.woot.com/f3e008e4-2216-4ebb-8c0d-12fca2bfb7ee._AC_SR882,441_.png", description: "Navy Crocs with pivoting heel strap." },
+  { id: 11, name: "Pink Beach Crocs", category: "adults", gender: "girls", type: "crocs", price: 350, sizes: [5,6,7,8,9], image: "https://tse4.mm.bing.net/th/id/OIP.kSUe7tvDAZfIUbZWVB_CYwHaJQ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3", description: "Bright pink Crocs for beach and leisure." },
 
   // SPORTS
   { id: 12, name: "Pro Running Shoe", category: "adults", gender: "unisex", type: "sports", price: 900, sizes: [6,7,8,9,10,11], image: "https://images.pexels.com/photos/12739974/pexels-photo-12739974.jpeg?w=600", description: "Running shoe with responsive cushioning." },
