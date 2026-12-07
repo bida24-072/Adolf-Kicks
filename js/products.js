@@ -10,10 +10,10 @@ const products = [
   { id: 4, name: "Kids Sport Trainer", category: "kids", gender: "unisex", type: "sports", price: 300, sizes: [1,2,3,4,5], image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600&q=80", description: "Grippy trainer for running and games." },
 
   // ADULTS
-  { id: 5, name: "Classic White Sneaker", category: "adults", gender: "unisex", type: "sneaker", price: 650, sizes: [5,6,7,8,9,10,11], image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&q=80", description: "Timeless white leather sneaker. Pairs with anything." },
-  { id: 6, name: "Black Street Runner", category: "adults", gender: "boys", type: "sneaker", price: 700, sizes: [6,7,8,9,10,11], image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600&q=80", description: "Bold black streetwear sneaker with cushioned sole." },
-  { id: 7, name: "Rose Gold Lady", category: "adults", gender: "girls", type: "sneaker", price: 680, sizes: [5,6,7,8,9], image: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=600&q=80", description: "Rose gold finish for everyday wear." },
-  { id: 8, name: "Retro High-Top", category: "adults", gender: "unisex", type: "sneaker", price: 750, sizes: [6,7,8,9,10], image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&q=80", description: "High-top silhouette with vintage detailing." },
+  { id: 5, name: "Custom AF1", category: "adults", gender: "unisex", type: "sneaker", price: 650, sizes: [5,6,7,8,9,10,11], image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&q=80", description: "Timeless white leather sneaker. Pairs with anything." },
+  { id: 6, name: "White AF1", category: "adults", gender: "boys", type: "sneaker", price: 700, sizes: [6,7,8,9,10,11], image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600&q=80", description: "Bold black streetwear sneaker with cushioned sole." },
+  { id: 7, name: "K-Swiss Trainer", category: "adults", gender: "girls", type: "sneaker", price: 680, sizes: [5,6,7,8,9], image: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=600&q=80", description: "Rose gold finish for everyday wear." },
+  { id: 8, name: "Jordan 1", category: "adults", gender: "unisex", type: "sneaker", price: 750, sizes: [6,7,8,9,10], image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&q=80", description: "High-top silhouette with vintage detailing." },
 
   // ADULT CROCS
   { id: 9, name: "Classic Black Crocs", category: "adults", gender: "unisex", type: "crocs", price: 350, sizes: [6,7,8,9,10,11], image: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=600&q=80", description: "Original Crocs in black. Waterproof and lightweight." },
